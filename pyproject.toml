@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gitbloat"
+version = "1.0.0"
+description = "Find what's bloating your .git — the largest blobs in history, including files you deleted long ago. Stdlib-only."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "someone-rs" }]
+requires-python = ">=3.9"
+keywords = ["git", "repository", "disk", "cleanup", "cli", "dev-tools", "ci"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Version Control :: Git",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/someone-rs/gitbloat"
+Repository = "https://github.com/someone-rs/gitbloat"
+Issues = "https://github.com/someone-rs/gitbloat/issues"
+
+[project.scripts]
+gitbloat = "gitbloat.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
